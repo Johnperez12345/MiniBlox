@@ -27,36 +27,41 @@
 
   /* Menu */
   #menu {
-    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
-    background: rgba(20, 40, 70, 0.35); z-index: 20;
+    position: fixed; inset: 0; display: flex; overflow-y: auto; z-index: 20;
+    padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+    background: rgba(20, 40, 70, 0.35);
   }
   .card {
-    width: min(360px, 100%); background: var(--ink); border-radius: 18px; padding: 22px 20px 20px;
-    box-shadow: 0 6px 0 #0d131b; text-align: center;
+    width: min(380px, 100%); margin: auto; background: var(--ink); border-radius: 18px; padding: 20px 18px 18px;
+    box-shadow: 0 6px 0 #0d131b;
   }
-  .card h1 { margin: 0 0 4px; font-size: 40px; font-weight: 700; letter-spacing: 0.5px; }
+  .card h1 { margin: 0; font-size: 38px; font-weight: 700; letter-spacing: 0.5px; text-align: center; }
   .card h1 span { color: var(--brick); }
-  .card p.sub { margin: 0 0 16px; opacity: 0.75; font-size: 15px; }
-  .card label { display: block; text-align: left; font-size: 14px; margin: 12px 0 6px; opacity: 0.85; }
+  .card label, .card h2 { display: block; font-size: 14px; font-weight: 500; margin: 14px 0 6px; opacity: 0.85; }
   #nameInput {
     width: 100%; font: 600 18px var(--font); color: var(--text); background: #0f1720;
-    border: 2px solid #2c3a4b; border-radius: 12px; padding: 11px 12px; outline: none;
+    border: 2px solid #2c3a4b; border-radius: 12px; padding: 10px 12px; outline: none;
   }
   #nameInput:focus { border-color: var(--brick); }
-  #swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+  #swatches { display: flex; flex-wrap: wrap; gap: 9px; }
   .sw {
-    width: 40px; height: 40px; border-radius: 10px; border: 3px solid transparent; cursor: pointer;
+    width: 36px; height: 36px; border-radius: 10px; border: 3px solid transparent; cursor: pointer;
     box-shadow: 0 3px 0 rgba(0,0,0,0.35);
   }
   .sw.on { border-color: #fff; }
-  #playBtn {
-    margin-top: 20px; width: 100%; font: 700 22px var(--font); color: var(--ink);
-    background: var(--brick); border: 0; border-radius: 14px; padding: 13px 0 11px;
-    box-shadow: 0 5px 0 var(--brick-dark); cursor: pointer;
+  #games { display: flex; flex-direction: column; gap: 10px; }
+  .game {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer;
+    font: inherit; color: var(--text); background: #0f1720; border: 2px solid #2c3a4b; border-radius: 14px;
+    padding: 10px; box-shadow: 0 4px 0 #0a1017;
   }
-  #playBtn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--brick-dark); }
-  .hint { margin-top: 14px; font-size: 13px; opacity: 0.65; line-height: 1.4; }
+  .game:active { transform: translateY(3px); box-shadow: 0 1px 0 #0a1017; border-color: var(--brick); }
+  .thumb { flex: none; width: 52px; height: 52px; border-radius: 10px; box-shadow: inset 0 -6px 0 rgba(0,0,0,0.18); }
+  .ginfo { flex: 1; min-width: 0; }
+  .gname { font-size: 18px; font-weight: 700; }
+  .gdesc { font-size: 13px; opacity: 0.7; line-height: 1.3; margin-top: 2px; }
+  .gcount { flex: none; font-size: 13px; font-weight: 600; color: var(--brick); text-align: right; max-width: 70px; }
+  .hint { margin-top: 14px; font-size: 12.5px; opacity: 0.6; line-height: 1.4; text-align: center; }
 
   /* HUD */
   #hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
@@ -79,13 +84,15 @@
   .line b { color: var(--brick); font-weight: 600; }
   .line.sys { opacity: 0.8; font-style: italic; }
   .line.old { opacity: 0; }
-  #chatBtn {
-    pointer-events: auto; position: absolute; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right));
+  .hbtn {
+    pointer-events: auto; position: absolute; top: max(10px, env(safe-area-inset-top));
     width: 46px; height: 46px; border-radius: 14px; border: 0; background: var(--panel); color: #fff; font-size: 22px; cursor: pointer;
   }
+  #chatBtn { right: max(10px, env(safe-area-inset-right)); }
+  #homeBtn { right: calc(max(10px, env(safe-area-inset-right)) + 54px); }
   #chatRow {
-    pointer-events: auto; position: absolute; left: 10px; right: 66px; top: max(10px, env(safe-area-inset-top));
-    display: none; gap: 8px;
+    pointer-events: auto; position: absolute; left: 10px; right: 10px; top: max(10px, env(safe-area-inset-top));
+    display: none; gap: 8px; z-index: 2;
   }
   #chatRow.open { display: flex; }
   #chatInput {
@@ -123,20 +130,21 @@
 <div id="menu">
   <div class="card">
     <h1>Mini<span>Blox</span></h1>
-    <p class="sub">Run around a shared world with other players.</p>
     <label for="nameInput">Your name</label>
     <input id="nameInput" maxlength="16" autocomplete="off" placeholder="Player">
     <label>Your color</label>
     <div id="swatches"></div>
-    <button id="playBtn">Play</button>
-    <div class="hint">Phone: left stick to move, drag the screen to look.<br>Computer: WASD or arrows, Space to jump, drag to look, Enter to chat.</div>
+    <h2>Pick a game</h2>
+    <div id="games"></div>
+    <div class="hint">Phone: left stick moves, drag the screen to look.<br>Computer: WASD or arrows, Space jumps, R respawns, Enter chats.</div>
   </div>
 </div>
 
 <div id="hud" hidden>
   <div id="status" class="wait"><i></i><span id="statusText">Connecting</span></div>
   <div id="chatLog"></div>
-  <button id="chatBtn" aria-label="Chat">💬</button>
+  <button id="homeBtn" class="hbtn" aria-label="Back to games">🏠</button>
+  <button id="chatBtn" class="hbtn" aria-label="Chat">💬</button>
   <div id="chatRow">
     <input id="chatInput" maxlength="120" placeholder="Say something" autocomplete="off">
     <button id="chatSend">Send</button>
@@ -146,6 +154,7 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="maps.js"></script>
 <script>
 (() => {
 'use strict';
@@ -165,10 +174,9 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.shadowMap.enabled = true;
 
-const SKY = 0x8ecbff;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(SKY);
-scene.fog = new THREE.Fog(SKY, 70, 170);
+scene.background = new THREE.Color(0x8ecbff);
+scene.fog = new THREE.Fog(0x8ecbff, 70, 170);
 const camera = new THREE.PerspectiveCamera(65, 1, 0.1, 300);
 
 function resize() {
@@ -188,68 +196,60 @@ Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, n
 scene.add(sun, sun.target);
 const SUN_OFFSET = new THREE.Vector3(30, 50, 20);
 
-/* ───────── World ───────── */
-function groundTexture() {
+/* ───────── World (loaded from maps.js) ───────── */
+const worldGroup = new THREE.Group();
+scene.add(worldGroup);
+const colliders = [];
+let currentMap = null;
+
+function groundTexture(a, b) {
   const c = document.createElement('canvas');
   c.width = c.height = 128;
   const g = c.getContext('2d');
-  g.fillStyle = '#5cb85c'; g.fillRect(0, 0, 128, 128);
-  g.fillStyle = '#54ad54'; g.fillRect(0, 0, 64, 64); g.fillRect(64, 64, 64, 64);
+  g.fillStyle = a; g.fillRect(0, 0, 128, 128);
+  g.fillStyle = b; g.fillRect(0, 0, 64, 64); g.fillRect(64, 64, 64, 64);
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.repeat.set(50, 50);
   t.magFilter = THREE.NearestFilter;
   return t;
 }
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshLambertMaterial({ map: groundTexture() }));
-ground.rotation.x = -Math.PI / 2;
-ground.receiveShadow = true;
-scene.add(ground);
 
-const colliders = [];
-function addBox(cx, y0, cz, w, h, d, color, solid = true) {
+function addBox(cx, y0, cz, w, h, d, color, o = {}) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color }));
   m.position.set(cx, y0 + h / 2, cz);
   m.castShadow = true; m.receiveShadow = true;
-  scene.add(m);
-  if (solid) colliders.push({ minX: cx - w / 2, maxX: cx + w / 2, minY: y0, maxY: y0 + h, minZ: cz - d / 2, maxZ: cz + d / 2 });
+  worldGroup.add(m);
+  if (o.solid !== false) {
+    colliders.push({ minX: cx - w / 2, maxX: cx + w / 2, minY: y0, maxY: y0 + h, minZ: cz - d / 2, maxZ: cz + d / 2, cx, cz, cp: !!o.cp, goal: !!o.goal });
+  }
 }
 
-function buildWorld() {
-  // Spawn pad
-  addBox(0, 0, 0, 12, 0.3, 12, 0xe0e0e0);
-
-  // Staircase up to a tower
-  for (let i = 0; i < 10; i++) addBox(25, 0, -10 - i * 3, 8, 0.6 * (i + 1), 3, i % 2 ? 0xff7043 : 0xffa726);
-  addBox(25, 0, -43, 8, 6, 9, 0x42a5f5);
-
-  // Floating obby platforms leading to a gold goal
-  for (let i = 0; i < 7; i++) addBox(25 + (i % 2 ? 3 : -3), 5.4 + i * 0.3, -50 - i * 5, 4, 0.6, 4, i % 2 ? 0xab47bc : 0x26c6da);
-  addBox(25, 6, -88, 8, 2.4, 8, 0xffd23f);
-
-  // Ring of pillars
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    addBox(Math.cos(a) * 22, 0, Math.sin(a) * 22, 2, 2 + (i % 4) * 1.5, 2, [0xe53935, 0xfdd835, 0x43a047, 0x1e88e5][i % 4]);
+function clearWorld() {
+  colliders.length = 0;
+  for (const m of [...worldGroup.children]) {
+    worldGroup.remove(m);
+    m.geometry.dispose();
+    if (m.material.map) m.material.map.dispose();
+    m.material.dispose();
   }
+}
 
-  // A few ramps of blocks to play with
-  for (let i = 0; i < 5; i++) addBox(-25 - i * 3, 0, 10, 3, 0.6 * (i + 1), 8, 0x8d6e63);
-
-  // Trees (trunk is solid, leaves are decoration). Seeded so layout is stable.
+function loadMap(map) {
+  clearWorld();
+  currentMap = map;
+  scene.background.set(map.sky);
+  scene.fog.color.set(map.sky);
+  if (map.ground) {
+    const g = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshLambertMaterial({ map: groundTexture(map.ground.a, map.ground.b) }));
+    g.rotation.x = -Math.PI / 2;
+    g.receiveShadow = true;
+    worldGroup.add(g);
+  }
   let seed = 7;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  for (let n = 0, placed = 0; placed < 28 && n < 300; n++) {
-    const x = (rnd() - 0.5) * 180, z = (rnd() - 0.5) * 180;
-    if (Math.hypot(x, z) < 30) continue;
-    if (x > 8 && x < 42 && z > -100 && z < 0) continue;
-    if (x < -18 && x > -45 && z > 2 && z < 18) continue;
-    addBox(x, 0, z, 1.2, 4, 1.2, 0x795548);
-    addBox(x, 4, z, 4.5, 4, 4.5, 0x2e7d32, false);
-    placed++;
-  }
+  map.build(addBox, rnd);
 }
-buildWorld();
 
 /* ───────── Avatars ───────── */
 const GEO = {
@@ -272,7 +272,7 @@ function faceTexture() {
 }
 const FACE_TEX = faceTexture();
 
-function textSprite(text, opts = {}) {
+function textSprite(text) {
   const c = document.createElement('canvas');
   c.width = 256; c.height = 64;
   const g = c.getContext('2d');
@@ -280,8 +280,7 @@ function textSprite(text, opts = {}) {
   g.textAlign = 'center'; g.textBaseline = 'middle';
   g.lineWidth = 6; g.strokeStyle = 'rgba(0,0,0,0.7)'; g.lineJoin = 'round';
   g.strokeText(text, 128, 34); g.fillStyle = '#fff'; g.fillText(text, 128, 34);
-  const tex = new THREE.CanvasTexture(c);
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, depthWrite: false, fog: false }));
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, depthWrite: false, fog: false }));
   s.scale.set(3, 0.75, 1);
   s.renderOrder = 10;
   return s;
@@ -298,7 +297,7 @@ function bubbleSprite(text) {
   const w = Math.min(500, g.measureText(t).width + 40);
   const x = (512 - w) / 2;
   g.fillStyle = 'rgba(255,255,255,0.95)';
-  g.beginPath(); g.roundRect ? g.roundRect(x, 8, w, 64, 20) : g.rect(x, 8, w, 64); g.fill();
+  g.beginPath(); if (g.roundRect) g.roundRect(x, 8, w, 64, 20); else g.rect(x, 8, w, 64); g.fill();
   g.fillStyle = '#1b2430'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(t, 256, 41);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, depthWrite: false, fog: false }));
@@ -376,14 +375,15 @@ function disposeAvatar(av) {
 
 /* ───────── Local player + physics ───────── */
 const R = 0.45, H = 2.9;
-const SPEED = 11, GRAVITY = 28, JUMP_V = 10, WORLD_LIMIT = 96;
-const SPAWN = { x: 0, y: 0.4, z: 0 };
-const me = { x: 0, y: 0.4, z: 0, vy: 0, r: 0, onGround: false, av: null, speed: 0 };
+const SPEED = 11, GRAVITY = 28, JUMP_V = 10;
+const me = { x: 0, y: 0.4, z: 0, vy: 0, r: 0, onGround: false, av: null, speed: 0, cp: null, finished: false };
+let runStart = 0;
 
+function overlaps(b, x, y, z) {
+  return x + R > b.minX && x - R < b.maxX && y + H > b.minY && y < b.maxY && z + R > b.minZ && z - R < b.maxZ;
+}
 function hits(x, y, z) {
-  for (const b of colliders) {
-    if (x + R > b.minX && x - R < b.maxX && y + H > b.minY && y < b.maxY && z + R > b.minZ && z - R < b.maxZ) return true;
-  }
+  for (const b of colliders) if (overlaps(b, x, y, z)) return true;
   return false;
 }
 
@@ -398,12 +398,22 @@ function moveAxis(axis, d) {
   }
 }
 
+function respawn() {
+  const p = me.cp || currentMap.spawn;
+  me.x = p.x; me.y = p.y; me.z = p.z; me.vy = 0;
+}
+
+function onFinish() {
+  const t = ((performance.now() - runStart) / 1000).toFixed(1);
+  addLine('', 'You made it to the finish! 🏁 ' + t + 's', true);
+  runStart = performance.now();
+}
+
 /* Input state */
 const input = { jx: 0, jy: 0, keys: new Set(), jump: false };
-let yaw = 0.6, pitch = 0.45, camDist = 9;
+let yaw = 0, pitch = 0.45, camDist = 9;
 
 function stepPlayer(dt) {
-  // Direction from input, relative to the camera
   let f = input.jy, r = input.jx;
   const k = input.keys;
   if (k.has('KeyW') || k.has('ArrowUp')) f += 1;
@@ -421,39 +431,39 @@ function stepPlayer(dt) {
   if (len > 0.05) {
     moveAxis('x', mx * SPEED * dt);
     moveAxis('z', mz * SPEED * dt);
-    const target = Math.atan2(mx, mz);
-    me.r += wrapAngle(target - me.r) * Math.min(1, dt * 14);
+    me.r += wrapAngle(Math.atan2(mx, mz) - me.r) * Math.min(1, dt * 14);
   }
-  me.x = Math.max(-WORLD_LIMIT, Math.min(WORLD_LIMIT, me.x));
-  me.z = Math.max(-WORLD_LIMIT, Math.min(WORLD_LIMIT, me.z));
+  const L = currentMap.limit;
+  me.x = Math.max(-L, Math.min(L, me.x));
+  me.z = Math.max(-L, Math.min(L, me.z));
 
   // Jump + gravity
   if ((input.jump || k.has('Space')) && me.onGround) { me.vy = JUMP_V; me.onGround = false; }
   me.vy -= GRAVITY * dt;
   let ny = me.y + me.vy * dt;
-  let grounded = false;
-  if (ny < 0) { ny = 0; if (me.vy < 0) { me.vy = 0; grounded = true; } }
+  let grounded = false, stand = null;
+  if (currentMap.ground && ny < 0) { ny = 0; if (me.vy < 0) { me.vy = 0; grounded = true; } }
   if (hits(me.x, ny, me.z)) {
     if (me.vy <= 0) {
-      let top = ny;
-      for (const b of colliders) {
-        if (me.x + R > b.minX && me.x - R < b.maxX && ny + H > b.minY && ny < b.maxY && me.z + R > b.minZ && me.z - R < b.maxZ) top = Math.max(top, b.maxY);
-      }
+      let top = -Infinity;
+      for (const b of colliders) if (overlaps(b, me.x, ny, me.z) && b.maxY > top) { top = b.maxY; stand = b; }
       ny = top; me.vy = 0; grounded = true;
     } else {
       let ceil = Infinity;
-      for (const b of colliders) {
-        if (me.x + R > b.minX && me.x - R < b.maxX && ny + H > b.minY && ny < b.maxY && me.z + R > b.minZ && me.z - R < b.maxZ) ceil = Math.min(ceil, b.minY);
-      }
+      for (const b of colliders) if (overlaps(b, me.x, ny, me.z)) ceil = Math.min(ceil, b.minY);
       ny = ceil - H; me.vy = 0;
     }
   }
   me.y = ny;
   me.onGround = grounded;
 
-  if (me.y < -40) { // fell off the world
-    me.x = SPAWN.x; me.y = SPAWN.y + 1; me.z = SPAWN.z; me.vy = 0;
+  if (grounded) {
+    if (stand && stand.cp) me.cp = { x: stand.cx, y: stand.maxY + 0.2, z: stand.cz };
+    if (stand && stand.goal) { if (!me.finished) { me.finished = true; onFinish(); } }
+    else me.finished = false;
   }
+
+  if (me.y < currentMap.voidY) respawn();
 
   me.speed = Math.hypot(me.x - px, me.z - pz) / Math.max(dt, 0.001);
 }
@@ -518,9 +528,10 @@ window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeChat();
     return;
   }
-  if (document.activeElement === $('nameInput')) { if (e.key === 'Enter') startGame(); return; }
+  if (document.activeElement === $('nameInput')) { if (e.key === 'Enter') $('nameInput').blur(); return; }
   if (!playing) return;
   if (e.key === 'Enter') { openChat(); e.preventDefault(); return; }
+  if (e.code === 'KeyR') { respawn(); return; }
   input.keys.add(e.code);
   if (e.code === 'Space') e.preventDefault();
 });
@@ -550,19 +561,23 @@ function sendChat() {
 }
 $('chatBtn').addEventListener('click', () => (chatRow.classList.contains('open') ? closeChat() : openChat()));
 $('chatSend').addEventListener('click', sendChat);
+$('homeBtn').addEventListener('click', () => leaveGame());
 
 /* ───────── Networking ───────── */
 const params = new URLSearchParams(location.search);
 const WS_URL = params.get('server') || (location.protocol.startsWith('http') ? (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host : null);
+const API_BASE = WS_URL ? WS_URL.replace(/^ws/, 'http') : null;
 
-let ws = null, myId = null, myName = 'Player', myColor = COLORS[4], spawned = false;
+let ws = null, myId = null, myName = 'Player', myColor = COLORS[4], spawned = false, connectTimer = 0;
 const others = new Map();
 
 function setStatus(kind, text) {
   $('status').className = kind;
   $('statusText').textContent = text;
 }
-function updateCount() { setStatus('online', 'Online · ' + (others.size + 1) + (others.size ? ' players' : ' player')); }
+function updateCount() {
+  setStatus('online', currentMap.name + ' · ' + (others.size + 1) + (others.size ? ' players' : ' player'));
+}
 
 function addOther(p) {
   if (others.has(p.id)) return;
@@ -580,21 +595,24 @@ function removeOther(id) {
 function clearOthers() { [...others.keys()].forEach(removeOther); }
 
 function connect() {
-  if (!WS_URL) { setStatus('', 'Solo (no server)'); return; }
+  if (!playing) return;
+  if (!WS_URL) { setStatus('', 'Solo · ' + currentMap.name); return; }
   setStatus('wait', 'Connecting');
-  try { ws = new WebSocket(WS_URL); } catch { setStatus('', 'Offline'); return; }
+  let sock;
+  try { sock = new WebSocket(WS_URL); } catch { setStatus('', 'Offline'); return; }
+  ws = sock;
 
-  ws.onopen = () => ws.send(JSON.stringify({ t: 'join', name: myName, color: myColor }));
-  ws.onmessage = (e) => {
+  sock.onopen = () => sock.send(JSON.stringify({ t: 'join', name: myName, color: myColor, map: currentMap.id }));
+  sock.onmessage = (e) => {
+    if (sock !== ws) return;
     let m; try { m = JSON.parse(e.data); } catch { return; }
     switch (m.t) {
       case 'welcome':
         myId = m.id;
-        SPAWN.x = m.spawn.x; SPAWN.z = m.spawn.z;
         if (!spawned) { me.x = m.spawn.x; me.y = m.spawn.y; me.z = m.spawn.z; spawned = true; }
         m.players.forEach(addOther);
         updateCount();
-        addLine('', 'You joined the world.', true);
+        addLine('', 'You joined ' + currentMap.name + '.', true);
         break;
       case 'join': addOther(m.p); updateCount(); addLine('', m.p.name + ' joined.', true); break;
       case 'leave': {
@@ -614,14 +632,15 @@ function connect() {
         if (av) showBubble(av, m.text);
         break;
       }
-      case 'full': addLine('', 'Server is full. Try again soon.', true); break;
+      case 'full': addLine('', 'This game is full. Try another one.', true); break;
     }
   };
-  ws.onclose = () => {
+  sock.onclose = () => {
+    if (sock !== ws) return;
     myId = null; clearOthers();
-    if (playing) { setStatus('wait', 'Reconnecting'); setTimeout(connect, 2500); }
+    if (playing) { setStatus('wait', 'Reconnecting'); connectTimer = setTimeout(connect, 2500); }
   };
-  ws.onerror = () => {};
+  sock.onerror = () => {};
 }
 
 let lastSent = 0, lastSentState = '';
@@ -649,7 +668,7 @@ function updateOthers(dt) {
   });
 }
 
-/* ───────── Menu / game start ───────── */
+/* ───────── Menu: profile + game list ───────── */
 let playing = false;
 const swWrap = $('swatches');
 COLORS.forEach((c) => {
@@ -665,27 +684,79 @@ myColor = store.get('mb_color') || myColor;
 swWrap.querySelectorAll('.sw').forEach((x) => x.classList.toggle('on', x.dataset.c === myColor));
 $('nameInput').value = store.get('mb_name') || '';
 
-function startGame() {
+const gamesEl = $('games');
+MAPS.forEach((m) => {
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'game';
+  const thumb = document.createElement('div'); thumb.className = 'thumb'; thumb.style.background = m.color;
+  const info = document.createElement('div'); info.className = 'ginfo';
+  const name = document.createElement('div'); name.className = 'gname'; name.textContent = m.name;
+  const desc = document.createElement('div'); desc.className = 'gdesc'; desc.textContent = m.desc;
+  info.append(name, desc);
+  const count = document.createElement('div'); count.className = 'gcount'; count.dataset.count = m.id;
+  btn.append(thumb, info, count);
+  btn.addEventListener('click', () => startGame(m.id));
+  gamesEl.appendChild(btn);
+});
+
+async function refreshGames() {
+  if (!API_BASE) return;
+  try {
+    const res = await fetch(API_BASE + '/api/games', { cache: 'no-store' });
+    const list = await res.json();
+    list.forEach((g) => {
+      const el = gamesEl.querySelector('[data-count="' + g.id + '"]');
+      if (el) el.textContent = g.players ? g.players + ' playing' : '';
+    });
+  } catch {}
+}
+setInterval(() => { if (!playing && !document.hidden) refreshGames(); }, 6000);
+
+function startGame(mapId) {
   if (playing) return;
   myName = $('nameInput').value.replace(/[^\w \-.]/g, '').trim().slice(0, 16) || 'Player' + Math.floor(Math.random() * 900 + 100);
   store.set('mb_name', myName); store.set('mb_color', myColor);
 
-  me.x = (Math.random() - 0.5) * 6; me.y = 0.4; me.z = (Math.random() - 0.5) * 6;
+  const map = MAPS.find((m) => m.id === mapId) || MAPS[0];
+  loadMap(map);
+  me.x = map.spawn.x + (Math.random() - 0.5) * 4; me.y = map.spawn.y; me.z = map.spawn.z + (Math.random() - 0.5) * 4;
+  me.vy = 0; me.cp = null; me.finished = false; me.speed = 0;
+  spawned = false;
+  yaw = 0; pitch = 0.45;
+  runStart = performance.now();
   me.av = makeAvatar(myColor, myName);
   playing = true;
   $('menu').hidden = true;
   $('hud').hidden = false;
   connect();
 }
-$('playBtn').addEventListener('click', startGame);
+
+function leaveGame() {
+  if (!playing) return;
+  playing = false;
+  clearTimeout(connectTimer);
+  const s = ws; ws = null; myId = null;
+  if (s) s.close();
+  clearOthers();
+  if (me.av) { disposeAvatar(me.av); me.av = null; }
+  input.jx = input.jy = 0; input.jump = false; input.keys.clear();
+  closeChat();
+  chatLog.textContent = '';
+  $('hud').hidden = true;
+  $('menu').hidden = false;
+  refreshGames();
+}
 
 /* ───────── Main loop ───────── */
+loadMap(MAPS[0]); // backdrop behind the menu
+refreshGames();
+
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
 
-  let tx, ty, tz;
+  let tx, ty, tz, dist = camDist;
   if (playing) {
     stepPlayer(dt);
     const g = me.av.group;
@@ -696,16 +767,17 @@ function frame(now) {
     tx = me.x; ty = me.y + 2.0; tz = me.z;
   } else {
     yaw += dt * 0.15; // slow fly-around behind the menu
-    tx = 0; ty = 3; tz = -10;
+    const sp = currentMap.spawn;
+    tx = sp.x; ty = sp.y + 3; tz = sp.z - 8; dist = 20;
   }
   updateOthers(dt);
 
   const cp = Math.cos(pitch), sp = Math.sin(pitch);
-  camera.position.set(tx + Math.sin(yaw) * cp * camDist, Math.max(0.6, ty + sp * camDist), tz + Math.cos(yaw) * cp * camDist);
+  camera.position.set(tx + Math.sin(yaw) * cp * dist, Math.max(0.6, ty + sp * dist), tz + Math.cos(yaw) * cp * dist);
   camera.lookAt(tx, ty, tz);
 
-  sun.position.set(tx + SUN_OFFSET.x, SUN_OFFSET.y, tz + SUN_OFFSET.z);
-  sun.target.position.set(tx, 0, tz);
+  sun.position.set(tx + SUN_OFFSET.x, ty + SUN_OFFSET.y, tz + SUN_OFFSET.z);
+  sun.target.position.set(tx, ty, tz);
 
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
